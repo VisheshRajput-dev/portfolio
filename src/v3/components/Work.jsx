@@ -108,7 +108,7 @@ export default function Work() {
             className={`work-row ${hovered === i ? "is-hover" : ""}`}
             onPointerEnter={() => !touch && setHovered(i)}
           >
-            <Link to={`/project/${p.slug}`} className="work-link" aria-label={`${p.title} — case study`}>
+            <Link to={`/project/${p.slug}`} state={{ from: "/v2" }} className="work-link" aria-label={`${p.title} — case study`}>
               <span className="t-mono work-num">0{i + 1}</span>
               <span className="t-display work-name">{p.display || p.title}</span>
               <span className="work-meta">

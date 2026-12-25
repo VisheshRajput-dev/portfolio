@@ -8,10 +8,13 @@ const SEO = ({
   keywords = "Vishesh Rajput, Vishesh Rajput developer, Vishesh Rajput portfolio, Vishesh Rajput software engineer, Founding Engineer, Founding Engineer PointsFly, PointsFly, PointsFly developer, PointsFly founding engineer, AIRA, AIRA AI rewards agent, AI rewards platform, fin travel platform, credit card points, credit card rewards, travel rewards, reward redemption, Next.js developer, Node.js developer, Express.js developer, MongoDB developer, AWS developer, Clerk authentication, full-stack developer India, software engineer Noida",
   image = "/og.jpg",
   type = "website",
-  structuredData = null
+  structuredData = null,
+  // The page's real address, when it can be reached through more than one (v2.0 at /v2).
+  path = null
 }) => {
   const location = useLocation();
-  const url = `${BASE}${location.pathname === "/" ? "/" : location.pathname.replace(/\/$/, "")}`;
+  const at = path || location.pathname;
+  const url = `${BASE}${at === "/" ? "/" : at.replace(/\/$/, "")}`;
 
   useEffect(() => {
     // Update document title
@@ -36,7 +39,7 @@ const SEO = ({
     updateMetaTag('keywords', keywords);
 
     // Update primary relationship tags
-    updateMetaTag('robots', 'index, follow');
+    updateMetaTag('robots', 'index, follow, max-image-preview:large, max-snippet:-1');
     updateMetaTag('author', 'Vishesh Rajput');
 
     // Update Open Graph tags

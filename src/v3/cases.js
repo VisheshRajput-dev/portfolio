@@ -16,7 +16,6 @@ import devsync5 from "../assets/domeimages/devsync/5.jpg";
 import vishtishop1 from "../assets/domeimages/vishtishop/1.jpg";
 import vishtishop2 from "../assets/domeimages/vishtishop/2.jpg";
 import vishtishop4 from "../assets/domeimages/vishtishop/4.jpg";
-import vishtishop5 from "../assets/domeimages/vishtishop/5.jpg";
 import vishticonvertor1 from "../assets/domeimages/vishticonvertor/1.jpg";
 import vishticonvertor2 from "../assets/domeimages/vishticonvertor/2.jpg";
 import vishticonvertor3 from "../assets/domeimages/vishticonvertor/3.jpg";
@@ -122,7 +121,7 @@ const details = [
     lede: "Browsing, cart, secure payments and an admin panel: quick for shoppers, dependable for whoever runs it.",
     role: "Design & build",
     platforms: ["Web"],
-    shots: [vishtishop1, vishtishop2, vishtishop4, vishtishop5],
+    shots: [vishtishop1, vishtishop2, vishtishop4],
     highlights: [
       ["A catalog that filters", "Products organised and filtered by category."],
       ["Razorpay payments", "A secure checkout wired into the Razorpay API."],

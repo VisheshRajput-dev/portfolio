@@ -59,6 +59,15 @@
       ]
     },
     {
+      "source": "/assets/Vishesh_Rajput_Resume.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
@@ -120,6 +129,10 @@
   ],
   "rewrites": [
     {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
       "source": "/project/realdesk",
       "destination": "/project/realdesk/index.html"
     },
@@ -144,7 +157,15 @@
       "destination": "/project/domore/index.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/v2",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/concept",
       "destination": "/index.html"
     }
   ]

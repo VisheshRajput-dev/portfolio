@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { gsap, ScrollTrigger, scrollToTarget } from "../lib/motion";
 import { person } from "../data";
 import "./Nav.css";
@@ -91,6 +92,10 @@ export default function Nav({ ready }) {
           <a href="#top" onClick={go(0)} className="nav-item nav-logo t-display" aria-label="Back to top">
             VR<sup>®</sup>
           </a>
+          <span className="nav-item nav-ver t-mono" role="group" aria-label="Portfolio version">
+            <b aria-current="true">v2.0</b>
+            <Link to="/" state={{ chosen: true }}>v3.0</Link>
+          </span>
         </div>
         <div className="nav-cell nav-detail nav-hide-sm">
           <p className="nav-item t-mono">

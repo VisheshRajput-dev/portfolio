@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import "../v3.css";
 import { gsap, ScrollTrigger, getLenis, prefersReducedMotion, splitChars, useSmoothScroll } from "../lib/motion";
 import { attachStepSnap } from "../lib/stepSnap";
@@ -73,6 +73,9 @@ function Case({ c }) {
   const video = useRef(null);
   const trigger = useRef(null);
   const navigate = useNavigate();
+  // Opened from v2.0: go back there. Opened from a link or search: go to the home page.
+  const { state } = useLocation();
+  const fromV2 = state?.from === "/v2";
   const [active, setActive] = useState(0);
   const index = cases.indexOf(c);
   const next = cases[(index + 1) % cases.length];
@@ -178,7 +181,7 @@ function Case({ c }) {
 
   const goNext = (e) => {
     e.preventDefault();
-    navigate(`/project/${next.slug}`);
+    navigate(`/project/${next.slug}`, { state });
   };
 
   const hasNotes = c.challenges || c.outcome || c.tech;
@@ -189,10 +192,10 @@ function Case({ c }) {
       <SEO {...seo} />
 
       <header className="cs-bar">
-        <Link to="/" className="cs-logo" aria-label="Home">
+        <Link to={fromV2 ? "/v2" : "/"} className="cs-logo" aria-label="Home">
           VR<sup>®</sup>
         </Link>
-        <Link to="/" state={{ to: "#work" }} className="t-mono cs-back">
+        <Link to={fromV2 ? "/v2" : "/#work"} state={{ to: "#work" }} className="t-mono cs-back">
           <Arrow d="w" /> All work
         </Link>
         <p className="t-mono cs-of">

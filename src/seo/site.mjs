@@ -40,25 +40,19 @@ const POINTSFLY_SOCIALS = [
 ];
 
 const NAME = "Vishesh Rajput";
-// Every way people search for me.
-const ALT_NAMES = [
-  "Vishesh",
-  "Vishesh Dev",
-  "Vishesh Rajput Dev",
-  "Vishesh Developer",
-  "Vishesh Rajput Developer",
-  "Vishesh Rajput PointsFly",
-  "VisheshRajput-dev",
-];
+// Names I actually go by. Google wants real names here, not search phrases.
+const ALT_NAMES = ["Vishesh Rajput Dev", "Vishesh Dev", "VisheshRajput-dev"];
+// When what the site says about me last changed.
+const UPDATED = "2026-12-25";
 
-const SOCIALS = [
+export const SOCIALS = [
   "https://github.com/VisheshRajput-dev",
   "https://www.linkedin.com/in/vishesh-rajput-dev",
   "https://x.com/vishesh_ra3046",
   "https://www.instagram.com/vishesh_rajput.dev/",
 ];
 
-const EMAIL = "visheshrajput.dev@gmail.com";
+export const EMAIL = "visheshrajput.dev@gmail.com";
 
 // What I built at PointsFly, in words people search with.
 export const POINTSFLY_FEATURES = [
@@ -83,9 +77,11 @@ const person = {
   givenName: "Vishesh",
   familyName: "Rajput",
   alternateName: ALT_NAMES,
-  jobTitle: "Founding Engineer",
+  jobTitle: ["Founding Engineer", "Software Engineer"],
   description:
-    "Vishesh Rajput (Vishesh Dev), Founding Engineer at PointsFly (pointsfly.ai), built the PointsFly web app, the iOS and Android apps, AIRA (the AI agent that picks the best credit card for every purchase) and the airline award points prediction model.",
+    "Vishesh Rajput is a software engineer in Noida, India, and the Founding Engineer at PointsFly (pointsfly.ai): builder of its web app, its iOS and Android apps, the AI rewards agent AIRA and the airline award points prediction model.",
+  // Tells this person apart from others with the same name.
+  disambiguatingDescription: "Software engineer from Noida, India. Founding Engineer at PointsFly and developer of the DoMore app.",
   url: `${BASE}/`,
   image: HEADSHOT,
   email: `mailto:${EMAIL}`,
@@ -97,6 +93,8 @@ const person = {
     occupationLocation: { "@type": "City", name: "Noida, India" },
     skills: "Next.js, Flutter, Node.js, Express, MongoDB, AWS, AI agents, LLM apps",
   },
+  knowsLanguage: ["Hindi", "English"],
+  mainEntityOfPage: { "@id": `${BASE}/#webpage` },
   homeLocation: { "@type": "Place", name: "Noida, India" },
   nationality: { "@type": "Country", name: "India" },
   sameAs: SOCIALS,
@@ -168,6 +166,46 @@ const website = {
   inLanguage: "en-IN",
   author: { "@id": PERSON_ID },
   publisher: { "@id": PERSON_ID },
+};
+
+/**
+ * The /about page: who I am, in plain words. The page itself and its
+ * prerendered copy are both written from this, so they always match.
+ */
+export const ABOUT = {
+  lead: "Vishesh Rajput is a software engineer in Noida, India, and the Founding Engineer at PointsFly, India's first AI-native credit card rewards app.",
+  intro:
+    "I build products end to end: the web app, the mobile app, the backend and the AI inside. I joined PointsFly in December 2025 and have built it from the first commit.",
+  facts: [
+    ["Name", "Vishesh Rajput, also Vishesh Rajput Dev online"],
+    ["Work", "Founding Engineer at PointsFly, since December 2025"],
+    ["Based in", "Noida, India"],
+    ["Builds with", "Next.js, React, Flutter, Node.js, Express, MongoDB, AWS, LLMs and AI agents"],
+    ["Studied", "BSc in Mathematics, 2025"],
+    ["Speaks", "Hindi and English"],
+  ],
+  sections: [
+    [
+      "At PointsFly",
+      [
+        "PointsFly helps people in India get more from their credit cards: which card to use for each purchase, and how to turn the points into flights and hotels. I build its web app at pointsfly.ai and its iOS and Android apps.",
+        "I also build AIRA, the AI agent inside PointsFly that picks the best card for every purchase, and the model that predicts how many points an airline award flight will cost.",
+      ],
+    ],
+    [
+      "Before and alongside",
+      [
+        "I engineered DoMore, a focus app and app blocker that is live on Android and iOS, end to end.",
+        "Since 2024 I have built web and mobile apps for startups as a freelancer. In 2025 I built an internal business portal for Navadurga, and founded E-GameBazzi, a fantasy esports prototype.",
+      ],
+    ],
+    [
+      "Looking for this Vishesh Rajput?",
+      [
+        "Several people share my name. I'm the software engineer who builds PointsFly and DoMore: VisheshRajput-dev on GitHub, vishesh-rajput-dev on LinkedIn and vishesh_ra3046 on X.",
+      ],
+    ],
+  ],
 };
 
 /** Who, where and what: on every page. */
@@ -290,9 +328,9 @@ const HOME_KEYWORDS =
 
 export const home = {
   path: "/",
-  title: "Vishesh Rajput · Founding Engineer at PointsFly (Vishesh Dev)",
+  title: "Vishesh Rajput · Software Engineer, Founding Engineer at PointsFly",
   description:
-    "Vishesh Rajput is the Founding Engineer at PointsFly (pointsfly.ai): builder of the PointsFly web and mobile apps, AIRA, the AI agent that picks your best credit card, and the airline award points prediction model.",
+    "Vishesh Rajput is a software engineer in Noida, India, and Founding Engineer at PointsFly. Built its web, iOS and Android apps, and AIRA, its AI rewards agent.",
   keywords: HOME_KEYWORDS,
   image: "/og.jpg",
   structuredData: {
@@ -302,11 +340,43 @@ export const home = {
         "@type": "ProfilePage",
         "@id": `${BASE}/#webpage`,
         url: `${BASE}/`,
-        name: "Vishesh Rajput · Founding Engineer at PointsFly",
+        name: "Vishesh Rajput · Software Engineer, Founding Engineer at PointsFly",
+        dateModified: `${UPDATED}T00:00:00+05:30`,
         isPartOf: { "@id": `${BASE}/#website` },
-        mainEntity: { "@id": PERSON_ID },
+        mainEntity: person,
         about: { "@id": PERSON_ID },
         primaryImageOfPage: { "@id": `${BASE}/#headshot` },
+      },
+    ],
+  },
+};
+
+export const about = {
+  path: "/about",
+  title: "About Vishesh Rajput · Software Engineer in Noida, India",
+  description:
+    "Who is Vishesh Rajput? A software engineer in Noida, India, and Founding Engineer at PointsFly: work, background, apps built, and how to get in touch.",
+  keywords: "Vishesh Rajput, who is Vishesh Rajput, Vishesh Rajput software engineer, Vishesh Rajput PointsFly",
+  image: "/og.jpg",
+  structuredData: {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": `${BASE}/about#webpage`,
+        url: `${BASE}/about`,
+        name: "About Vishesh Rajput",
+        dateModified: `${UPDATED}T00:00:00+05:30`,
+        isPartOf: { "@id": `${BASE}/#website` },
+        mainEntity: person,
+        primaryImageOfPage: { "@id": `${BASE}/#headshot` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Vishesh Rajput", item: `${BASE}/` },
+          { "@type": "ListItem", position: 2, name: "About", item: `${BASE}/about` },
+        ],
       },
     ],
   },

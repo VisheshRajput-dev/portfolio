@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { gsap, splitChars, prefersReducedMotion, scrollToTarget } from "../lib/motion";
 import { person, socials } from "../data";
 import { Roll } from "./Nav";
@@ -73,6 +74,9 @@ export default function Contact() {
 
       <div className="ct-foot">
         <nav className="ct-social ct-reveal" aria-label="Social">
+          <Link to="/about" className="t-mono">
+            <Roll>About</Roll>
+          </Link>
           {socials.map((s) => (
             <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="t-mono">
               <Roll>{s.label} ↗</Roll>

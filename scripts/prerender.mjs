@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BASE, POINTSFLY, STORES, POINTSFLY_FEATURES, CASES, home, casePage, siteGraph } from "../src/seo/site.mjs";
+import { BASE, POINTSFLY, STORES, POINTSFLY_FEATURES, CASES, ABOUT, EMAIL, home, about, casePage, siteGraph } from "../src/seo/site.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const build = join(root, "build");
@@ -20,10 +20,10 @@ const esc = (s) =>
 const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 const abs = (p) => (p.startsWith("http") ? p : `${BASE}${p}`);
 
-// Matches the dark preloader, so the moment before the app takes over is calm.
-const SHELL_CSS = `<style>.seo-shell{min-height:100vh;margin:0;padding:48px 24px;background:#0e0d0c;color:#eeeae2;font:15px/1.6 'Helvetica Neue',Arial,sans-serif}.seo-shell>*{max-width:760px;margin-left:auto;margin-right:auto}.seo-shell a{color:#eeeae2}.seo-shell h1{font-size:40px;line-height:1.05;margin:0 0 12px}.seo-shell h2{font-size:20px;margin:32px auto 8px}.seo-shell ul{padding-left:18px}</style>`;
+// Shown only if the app is slow or never starts, so a normal visit opens straight on the page itself.
+const SHELL_CSS = `<style>.seo-shell{animation:seo-in .4s 3s both}@keyframes seo-in{from{opacity:0}}.seo-shell.paper,.seo-shell.paper a{background:#eeeae2;color:#0e0d0c}.seo-shell{min-height:100vh;margin:0;padding:48px 24px;background:#0e0d0c;color:#eeeae2;font:15px/1.6 'Helvetica Neue',Arial,sans-serif}.seo-shell>*{max-width:760px;margin-left:auto;margin-right:auto}.seo-shell a{color:#eeeae2}.seo-shell h1{font-size:40px;line-height:1.05;margin:0 0 12px}.seo-shell h2{font-size:20px;margin:32px auto 8px}.seo-shell ul{padding-left:18px}</style>`;
 
-const nav = `<nav><a href="/">Vishesh Rajput</a> · <a href="/#work">Work</a> · <a href="${POINTSFLY}">PointsFly</a> · <a href="mailto:visheshrajput.dev@gmail.com">Contact</a></nav>`;
+const nav = `<nav><a href="/">Vishesh Rajput</a> · <a href="/about">About</a> · <a href="/#work">Work</a> · <a href="${POINTSFLY}">PointsFly</a> · <a href="mailto:${EMAIL}">Contact</a></nav>`;
 
 const featureList = (items) =>
   `<ul>${items.map(([t, d]) => `<li><strong>${esc(t)}</strong>: ${esc(d)}</li>`).join("")}</ul>`;
@@ -36,7 +36,7 @@ const socials = `<p><a href="https://github.com/VisheshRajput-dev">GitHub</a> ·
 const homeBody = () => `
 ${nav}
 <header><img src="/vishesh-rajput.jpg" alt="Vishesh Rajput, Founding Engineer at PointsFly" width="160" height="160" style="border-radius:50%" /><h1>Vishesh Rajput</h1>
-<p>Founding Engineer at <a href="${POINTSFLY}">PointsFly</a> (pointsfly.ai), Noida, India. Also known as Vishesh Dev.</p></header>
+<p>${esc(ABOUT.lead)}</p><p><a href="/about">More about Vishesh Rajput</a></p></header>
 <section><h2>Founding Engineer at PointsFly</h2>
 <p>I joined PointsFly as its founding engineer and built it from the first commit: the pointsfly.ai web app, the PointsFly iOS and Android apps, AIRA, the AI rewards agent that tells you the best credit card for every purchase, and the airline award points prediction model.</p>
 ${featureList(POINTSFLY_FEATURES)}
@@ -44,6 +44,15 @@ ${featureList(POINTSFLY_FEATURES)}
 <section><h2>Work</h2>${workList()}</section>
 <section><h2>What I build</h2><p>Web applications, mobile applications, scalable backends and APIs, and AI apps (RAG and LLM). Next.js, Flutter, Node.js, Express, MongoDB, AWS.</p></section>
 <section><h2>Contact</h2><p><a href="mailto:visheshrajput.dev@gmail.com">visheshrajput.dev@gmail.com</a></p>${socials}</section>`;
+
+const aboutBody = () => `
+${nav}
+<header><h1>Vishesh Rajput</h1><p>${esc(ABOUT.lead)}</p><img src="/vishesh-rajput.jpg" alt="Vishesh Rajput, Founding Engineer at PointsFly" width="320" height="320" /></header>
+<p>${esc(ABOUT.intro)}</p>
+<ul>${ABOUT.facts.map(([k, v]) => `<li><strong>${esc(k)}</strong>: ${esc(v)}</li>`).join("")}</ul>
+${ABOUT.sections.map(([t, ps]) => `<section><h2>${esc(t)}</h2>${ps.map((p) => `<p>${esc(p)}</p>`).join("")}</section>`).join("")}
+<section><h2>Things I have built</h2>${workList()}</section>
+<section><h2>Get in touch</h2><p><a href="mailto:${EMAIL}">${EMAIL}</a></p>${socials}</section>`;
 
 const caseBody = (c) => `
 ${nav}
@@ -54,7 +63,7 @@ ${nav}
 <p>${c.live ? `<a href="${c.live}">Visit ${esc(c.live.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</a>` : ""}${c.stores ? ` · <a href="${c.stores.ios}">App Store</a> · <a href="${c.stores.android}">Google Play</a>` : ""}${c.github ? ` · <a href="${c.github}">Source on GitHub</a>` : ""}</p>
 <h2>More work</h2>${workList()}`;
 
-function page({ path, title, description, keywords, image, structuredData }, body) {
+function page({ path, title, description, keywords, image, structuredData, noindex }, body) {
   const url = `${BASE}${path}`;
   const img = abs(image);
   const head = [
@@ -62,9 +71,9 @@ function page({ path, title, description, keywords, image, structuredData }, bod
     `<meta name="description" content="${esc(description)}" />`,
     `<meta name="keywords" content="${esc(keywords)}" />`,
     `<meta name="author" content="Vishesh Rajput" />`,
-    `<meta name="robots" content="index, follow, max-image-preview:large" />`,
-    `<link rel="canonical" href="${url}" />`,
-    `<meta property="og:type" content="${path === "/" ? "profile" : "website"}" />`,
+    `<meta name="robots" content="${noindex ? "noindex" : "index, follow, max-image-preview:large, max-snippet:-1"}" />`,
+    noindex ? "" : `<link rel="canonical" href="${url}" />`,
+    `<meta property="og:type" content="${path === "/" || path === "/about" ? "profile" : "website"}" />`,
     `<meta property="og:site_name" content="Vishesh Rajput" />`,
     `<meta property="og:locale" content="en_IN" />`,
     `<meta property="og:url" content="${url}" />`,
@@ -94,10 +103,10 @@ function page({ path, title, description, keywords, image, structuredData }, bod
     .replace(/<meta\s+(?:name|property)="(?:title|description|keywords|author|robots|og:[^"]*|twitter:[^"]*|profile:[^"]*)"[^>]*>/gi, "")
     .replace(/<noscript>[\s\S]*?<\/noscript>/i, "");
   html = html.replace(/<head>/i, `<head>\n    ${head}`);
-  html = html.replace(/<div id="root"><\/div>/, `<div id="root"><div class="seo-shell">${body}</div></div>`);
+  html = html.replace(/<div id="root"><\/div>/, `<div id="root"><div class="seo-shell${path.startsWith("/project/") ? "" : " paper"}">${body}</div></div>`);
   if (!html.includes("seo-shell")) throw new Error("prerender: #root not found in build/index.html");
 
-  const file = path === "/" ? join(build, "index.html") : join(build, path.slice(1), "index.html");
+  const file = path === "/" ? join(build, "index.html") : path.endsWith(".html") ? join(build, path.slice(1)) : join(build, path.slice(1), "index.html");
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
   return url;
@@ -106,15 +115,22 @@ function page({ path, title, description, keywords, image, structuredData }, bod
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
   [page(home, homeBody()), "1.0", "weekly"],
+  [page(about, aboutBody()), "0.9", "monthly"],
   ...CASES.map((c) => [page(casePage(c), caseBody(c)), c.slug === "pointsfly" ? "0.9" : "0.7", "monthly"]),
 ];
+
+// Vercel answers unknown addresses with this and a real 404. The app then takes a visitor home.
+page(
+  { path: "/404.html", title: "Page not found · Vishesh Rajput", description: "This page doesn't exist.", keywords: "", image: "/og.jpg", noindex: true },
+  `${nav}<h1>Page not found</h1><p><a href="/">Go to Vishesh Rajput's portfolio</a></p>`
+);
 
 writeFileSync(
   join(build, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls
-  .map(([loc, priority, freq]) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${freq}</changefreq>\n    <priority>${priority}</priority>${loc === `${BASE}/` ? `\n    <image:image><image:loc>${BASE}/vishesh-rajput.jpg</image:loc></image:image>` : ""}\n  </url>`)
+  .map(([loc, priority, freq]) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${freq}</changefreq>\n    <priority>${priority}</priority>${loc === `${BASE}/` || loc === `${BASE}/about` ? `\n    <image:image><image:loc>${BASE}/vishesh-rajput.jpg</image:loc></image:image>` : ""}\n  </url>`)
   .join("\n")}
 </urlset>
 `

@@ -49,6 +49,31 @@
   margin-left: 1px;
 }
 
+/* Which portfolio you are looking at */
+.v3 .nav-ver {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 14px;
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1;
+  text-transform: none;
+  vertical-align: 3px;
+}
+
+.v3 .nav-ver a,
+.v3 .nav-ver b {
+  padding: 6px 9px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.v3 .nav-ver a { opacity: 0.7; transition: opacity 0.3s, color 0.3s; }
+.v3 .nav-ver a:hover { opacity: 1; color: var(--red); }
+.v3 .nav-ver b { background: var(--red); color: #fff; }
+
 .v3 .nav-dim {
   opacity: 0.55;
 }
@@ -189,6 +214,8 @@
 }
 
 @media (max-width: 800px) {
+  .v3 .nav-ver a,
+  .v3 .nav-ver b { padding: 9px 11px; }
   .v3 .nav { grid-template-columns: 1fr auto; }
   .v3 .nav-hide-sm { display: none; }
   .v3 .nav-end { grid-column: 2; }
