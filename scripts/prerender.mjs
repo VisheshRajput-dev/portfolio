@@ -119,7 +119,7 @@ const urls = [
   ...CASES.map((c) => [page(casePage(c), caseBody(c)), c.slug === "pointsfly" ? "0.9" : "0.7", "monthly"]),
 ];
 
-// Vercel answers unknown addresses with this and a real 404. The app then takes a visitor home.
+// Vercel answers unknown addresses with this and a real 404. The app then shows src/portfolio3/NotFound.jsx.
 page(
   { path: "/404.html", title: "Page not found · Vishesh Rajput", description: "This page doesn't exist.", keywords: "", image: "/og.jpg", noindex: true },
   `${nav}<h1>Page not found</h1><p><a href="/">Go to Vishesh Rajput's portfolio</a></p>`

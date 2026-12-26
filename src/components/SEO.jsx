@@ -10,7 +10,9 @@ const SEO = ({
   type = "website",
   structuredData = null,
   // The page's real address, when it can be reached through more than one (v2.0 at /v2).
-  path = null
+  path = null,
+  // For pages search engines should leave out, like the missing page.
+  noindex = false
 }) => {
   const location = useLocation();
   const at = path || location.pathname;
@@ -39,7 +41,7 @@ const SEO = ({
     updateMetaTag('keywords', keywords);
 
     // Update primary relationship tags
-    updateMetaTag('robots', 'index, follow, max-image-preview:large, max-snippet:-1');
+    updateMetaTag('robots', noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1');
     updateMetaTag('author', 'Vishesh Rajput');
 
     // Update Open Graph tags
@@ -69,12 +71,15 @@ const SEO = ({
 
     // Update canonical URL
     let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
+    if (noindex) {
+      canonical?.remove();
+      canonical = null;
+    } else if (!canonical) {
       canonical = document.createElement('link');
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute('href', url);
+    canonical?.setAttribute('href', url);
 
     let structuredDataScript = document.querySelector('script[data-seo-structured-data="true"]');
     if (structuredData) {
@@ -95,7 +100,7 @@ const SEO = ({
         currentStructuredDataScript.remove();
       }
     };
-  }, [title, description, keywords, image, type, url, structuredData]);
+  }, [title, description, keywords, image, type, url, structuredData, noindex]);
 
   return null;
 };
